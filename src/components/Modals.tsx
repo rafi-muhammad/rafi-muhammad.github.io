@@ -1,4 +1,4 @@
-import { type MouseEvent, type RefObject, type TouchEvent, useEffect, useRef, useState } from 'react';
+import { type MouseEvent, type RefObject, type TouchEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AlertTriangle, CheckCircle2, ExternalLink, Lightbulb, X } from 'lucide-react';
 import { PROFILE, PROFILE_PHOTO_URL, type ProjectItem } from '../data/portfolioData';
 import type { LightboxPayload } from './ExperienceSection';
@@ -293,86 +293,92 @@ export function HeroPhotoModal({
 }: HeroPhotoModalProps) {
   const [isRendered, setIsRendered] = useState(false);
   const [isBackdropDark, setIsBackdropDark] = useState(false);
+  const modalRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const glareRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const isAnimatingRef = useRef(false);
+  const wasOpenRef = useRef(false);
   const timersRef = useRef<{ backdrop?: ReturnType<typeof setTimeout>; close?: ReturnType<typeof setTimeout> }>({});
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const modal = modalRef.current;
+    const wrapper = wrapperRef.current;
+    const modalCard = cardRef.current;
+    const triggerCard = sourceCardRef.current;
+    if (!modal || !wrapper || !modalCard) return;
+
     if (isOpen) {
+      wasOpenRef.current = true;
       if (timersRef.current.backdrop) clearTimeout(timersRef.current.backdrop);
       if (timersRef.current.close) clearTimeout(timersRef.current.close);
-      setIsRendered(true);
       isAnimatingRef.current = true;
+
+      if (triggerCard) {
+        triggerCard.classList.remove('is-tilting');
+        triggerCard.style.transition = 'none';
+        triggerCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      }
+      const srcRect = triggerCard?.getBoundingClientRect();
 
       const sw = window.innerWidth - document.documentElement.clientWidth;
       if (sw > 0) document.body.style.paddingRight = `${sw}px`;
       document.body.style.overflow = 'hidden';
 
-      requestAnimationFrame(() => {
-        const triggerCard = sourceCardRef.current;
-        const wrapper = wrapperRef.current;
-        const modalCard = cardRef.current;
-        if (!wrapper || !modalCard) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setIsBackdropDark(false);
+      setIsRendered(true);
 
-        if (triggerCard) {
-          triggerCard.classList.remove('is-tilting');
-          triggerCard.style.transition = 'none';
-          triggerCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        }
+      wrapper.style.transition = 'none';
+      wrapper.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
+      modalCard.classList.remove('is-tilting');
+      modalCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      if (glareRef.current) glareRef.current.style.opacity = '0';
+      if (glowRef.current) glowRef.current.style.transform = 'translate(0px, 0px)';
 
-        wrapper.style.transition = 'none';
+      const dstRect = modalCard.getBoundingClientRect();
+
+      if (srcRect && dstRect.width > 0) {
+        const dx = srcRect.left + srcRect.width / 2 - (dstRect.left + dstRect.width / 2);
+        const dy = srcRect.top + srcRect.height / 2 - (dstRect.top + dstRect.height / 2);
+        const scale = srcRect.width / dstRect.width;
+        wrapper.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0px) scale(${scale.toFixed(4)})`;
+      }
+
+      if (triggerCard) {
+        triggerCard.style.opacity = '0';
+        triggerCard.style.transition = '';
+      }
+      onStartedOpen();
+      void wrapper.offsetWidth;
+
+      const rafId = requestAnimationFrame(() => {
+        wrapper.style.transition = 'transform 0.40s cubic-bezier(0.16, 1, 0.3, 1)';
         wrapper.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
-        modalCard.classList.remove('is-tilting');
-        modalCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        if (glareRef.current) glareRef.current.style.opacity = '0';
-        if (glowRef.current) glowRef.current.style.transform = 'translate(0px, 0px)';
-
-        if (triggerCard) {
-          const srcRect = triggerCard.getBoundingClientRect();
-          const dstRect = modalCard.getBoundingClientRect();
-          const dx = srcRect.left + srcRect.width / 2 - (dstRect.left + dstRect.width / 2);
-          const dy = srcRect.top + srcRect.height / 2 - (dstRect.top + dstRect.height / 2);
-          const scale = dstRect.width > 0 ? srcRect.width / dstRect.width : 1;
-
-          wrapper.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0px) scale(${scale.toFixed(4)})`;
-          triggerCard.style.transition = '';
-          onStartedOpen();
-          void wrapper.offsetWidth;
-        } else {
-          onStartedOpen();
-        }
-
-        requestAnimationFrame(() => {
-          wrapper.style.transition = 'transform 0.40s cubic-bezier(0.16, 1, 0.3, 1)';
-          wrapper.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
-        });
-
-        timersRef.current.backdrop = setTimeout(() => {
-          setIsBackdropDark(true);
-          isAnimatingRef.current = false;
-        }, 350);
       });
-    } else if (isRendered) {
+
+      timersRef.current.backdrop = setTimeout(() => {
+        setIsBackdropDark(true);
+        isAnimatingRef.current = false;
+      }, 350);
+
+      return () => cancelAnimationFrame(rafId);
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
       if (timersRef.current.backdrop) clearTimeout(timersRef.current.backdrop);
       if (timersRef.current.close) clearTimeout(timersRef.current.close);
       isAnimatingRef.current = true;
       setIsBackdropDark(false);
 
-      const triggerCard = sourceCardRef.current;
-      const wrapper = wrapperRef.current;
-      const modalCard = cardRef.current;
-
-      if (modalCard) {
-        modalCard.classList.remove('is-tilting');
-        modalCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-      }
+      modalCard.classList.remove('is-tilting');
+      modalCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
       if (glareRef.current) glareRef.current.style.opacity = '0';
       if (glowRef.current) glowRef.current.style.transform = 'translate(0px, 0px)';
 
-      if (triggerCard && wrapper && modalCard) {
+      let rafId: number | undefined;
+      if (triggerCard) {
         const srcRect = triggerCard.getBoundingClientRect();
         wrapper.style.transition = 'none';
         wrapper.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
@@ -382,19 +388,30 @@ export function HeroPhotoModal({
         const scale = dstRect.width > 0 ? srcRect.width / dstRect.width : 1;
 
         void wrapper.offsetWidth;
-        requestAnimationFrame(() => {
+        rafId = requestAnimationFrame(() => {
           wrapper.style.transition = 'transform 0.36s cubic-bezier(0.16, 1, 0.3, 1)';
           wrapper.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0px) scale(${scale.toFixed(4)})`;
         });
       }
 
       timersRef.current.close = setTimeout(() => {
+        if (triggerCard) {
+          triggerCard.style.opacity = '';
+        }
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        wrapper.style.transition = 'none';
+        wrapper.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
         setIsRendered(false);
         document.body.style.overflow = '';
         document.body.style.paddingRight = '';
         isAnimatingRef.current = false;
         onFinishedClose();
       }, 370);
+
+      return () => {
+        if (rafId !== undefined) cancelAnimationFrame(rafId);
+      };
     }
   }, [isOpen]);
 
@@ -415,8 +432,6 @@ export function HeroPhotoModal({
       document.body.style.paddingRight = '';
     };
   }, []);
-
-  if (!isRendered) return null;
 
   const applyTilt = (clientX: number, clientY: number) => {
     if (isAnimatingRef.current || !cardRef.current) return;
@@ -464,14 +479,18 @@ export function HeroPhotoModal({
 
   return (
     <div
+      ref={modalRef}
       id="hero-photo-modal"
       role="dialog"
       aria-modal="true"
+      aria-hidden={!isRendered}
       aria-label="Pratinjau Interaktif Foto Profil"
       onClick={(e) => {
         if (e.target === e.currentTarget) onRequestClose();
       }}
-      className={`hero-photo-modal fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 ${
+      className={`hero-photo-modal fixed inset-0 z-[70] ${
+        isRendered ? 'flex' : 'hidden'
+      } items-center justify-center p-4 sm:p-6 ${
         isBackdropDark ? 'is-backdrop-dark' : ''
       }`}
     >

@@ -298,7 +298,6 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Crowdsensing & Road Damage Detection Platform',
     cardSubtitle: 'Crowdsensing & Road Damage Detection',
     period: 'Sep 2025 – Mei 2026',
-    showPeriodInBanner: true,
     cardGradient: 'from-blue-600 to-indigo-800',
     hoverBorder: 'hover:border-blue-400/60 dark:hover:border-blue-500/60',
     cardDescription:
@@ -325,8 +324,8 @@ export const PROJECTS: ProjectItem[] = [
       'Dashboard verifikasi dan pemantauan progres perbaikan untuk admin',
     ],
     tags: ['Laravel', 'YOLOv8m', 'FastAPI', 'PWA', 'Hugging Face Spaces', 'MySQL'],
-    ctaText: 'Lihat Repositori',
-    ctaUrl: 'https://github.com/rafi-muhammad',
+    ctaText: 'Kunjungi Website',
+    ctaUrl: 'https://laporpak.id/',
     iconKey: 'road',
   },
   {
@@ -401,7 +400,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ['React 19', 'TypeScript', 'Node.js', 'Express', 'SQLite', 'Vitest', 'Playwright'],
     ctaText: 'Lihat Repositori',
-    ctaUrl: 'https://github.com/rafi-muhammad',
+    ctaUrl: 'https://github.com/rafi-muhammad/Wealthdash',
     iconKey: 'wallet',
   },
   {
@@ -439,7 +438,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Laravel', 'MySQL'],
     ctaText: 'Lihat Repositori',
-    ctaUrl: 'https://github.com/rafi-muhammad',
+    ctaUrl: 'https://github.com/rafi-muhammad/resep-ibu',
     iconKey: 'utensils',
   },
 ];

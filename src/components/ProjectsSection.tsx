@@ -150,10 +150,15 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    aria-label={`GitHub ${project.title}`}
+                    title={project.ctaText}
+                    aria-label={`${project.ctaText} ${project.title}`}
                     className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors p-1"
                   >
-                    <GitHubIcon className="w-5 h-5" />
+                    {project.ctaUrl.includes('github.com') ? (
+                      <GitHubIcon className="w-5 h-5" />
+                    ) : (
+                      <ExternalLink className="w-5 h-5" />
+                    )}
                   </a>
                 </div>
               </div>

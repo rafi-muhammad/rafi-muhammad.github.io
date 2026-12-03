@@ -406,7 +406,9 @@ export function HeroSection({
                 }
               }}
               style={{ opacity: isPhotoHidden ? 0 : 1 }}
-              className="hero-photo-card relative w-72 sm:w-80 md:w-96 2xl:w-[410px] aspect-[3/4] rounded-3xl overflow-hidden border-4 border-white dark:border-slate-800 shadow-2xl bg-slate-100 dark:bg-slate-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className={`hero-photo-card relative w-72 sm:w-80 md:w-96 2xl:w-[410px] aspect-[3/4] rounded-3xl overflow-hidden border-4 border-white dark:border-slate-800 shadow-2xl bg-slate-100 dark:bg-slate-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                isPhotoHidden ? 'pointer-events-none' : ''
+              }`}
             >
               <SafeImage
                 src={PROFILE_PHOTO_URL}
