@@ -282,7 +282,7 @@ export function ExperienceSection({ onOpenLightbox }: ExperienceSectionProps) {
                       </div>
                     </div>
 
-                    {cert.certImage && (
+                    {cert.certImage !== undefined && (
                       <button
                         type="button"
                         onClick={() =>

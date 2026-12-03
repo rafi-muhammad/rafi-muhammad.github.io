@@ -38,8 +38,7 @@ export const WORK_EXPERIENCES: ExperienceWorkItem[] = [
     organization: 'Telkom University • Part-time (Bandung)',
     description:
       'Membantu pelaksanaan praktikum pada mata kuliah Pengembangan Aplikasi Berbasis Web (2024–2026), Algoritma dan Pemrograman Komputer (2024), serta Pengolahan Basis Data (2023–2024) melalui pengerjaan studi kasus dan praktik langsung. Membimbing lebih dari 200 mahasiswa dalam memahami materi dan dukungan teknis, memeriksa serta menilai tugas praktikum mingguan, dan mempresentasikan performa mahasiswa kepada dosen.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDHbHLz1SBeRRkZz19k7zGsokcgQDzXYKkrkQAKpuQVbPSCsogALGmGSboJ1MnJbiErcFv0YFOQGQhyOg51A1olRdnrDy4rjHkrtlLXBPpio3ec1qStaOANWVOIdlUp-jEp8g3Ss70-1HAVdV_0vsRnTQGbZ85_0n4ZQPWt60qCtrvERTuAMORDwYRlB83YtVRhMU16s6piMGg-PPGiQKJqsMo4TOhjlu4jSisvUtdhPGRL4Lh4LRv64w',
+    image: '/assets/exp_asisten_praktikum.png',
     imageAlt: 'Dokumentasi Asisten Praktikum Telkom University',
     lightboxTitle: 'Asisten Praktikum',
     lightboxSub: 'Telkom University • Sep 2023 - Juni 2025',
@@ -51,8 +50,7 @@ export const WORK_EXPERIENCES: ExperienceWorkItem[] = [
     organization: 'CoE Smart City Telkom University • Internship',
     description:
       'Berkontribusi dalam pengembangan website Keraton Kasepuhan Cirebon melalui analisis kebutuhan pengguna, pemetaan proses bisnis, penyusunan dokumen spesifikasi (SRS & UML), serta perancangan alur reservasi wisata. Melakukan pengujian fungsionalitas dan evaluasi usability bersama 34 responden agar platform mudah digunakan pengunjung.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrApaQw5-pQi4aCbjwY3lkQC6_3KiS7GE-8kpHCw7ylMFagj2b_IE18qE0pj_puoYLsgmnvlR0ovjqqwfERDmz2b5mKQO0XckQZcuMf07wMUZfyW3JFxqoMGUhixvD6jNGW1uuYq5iEbbVldiiWRmr__v5nEJaCQSophoFs2dFurRhPMCcRtqGi4ITBzwSxfbx2WFouylN2yRqCfOzr-lSgTsZQsdXvu0oxzivswWrcaT5yUa3QrnwEI-kg',
+    image: '/assets/exp_system_analyst.png',
     imageAlt: 'Dokumentasi System Analyst CoE Smart City',
     lightboxTitle: 'System Analyst',
     lightboxSub: 'CoE Smart City Telkom University • Jan 2024 - Agu 2024',
@@ -64,8 +62,7 @@ export const WORK_EXPERIENCES: ExperienceWorkItem[] = [
     organization: 'Sagara Technology • Internship',
     description:
       'Mengembangkan website kursus sertifikasi IT serta REST API yang skalabel menggunakan Django dan Python untuk fitur autentikasi, manajemen profil pengguna, dan alur transaksi. Bekerja dalam tim Agile untuk mengoptimalkan query database, menulis dokumentasi API, dan memastikan integrasi layanan frontend berjalan andal.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrD77-HqBij01ULPIfgd7UyFZU2jhVcgb8jOMN8cuDcnBT0-jeJt7liHkQAJwOlhm7F2TJKc9b4-e-rdRLDxmONBT6w1c66Lk2Zbokgu_5G5UaZ7PybNliutEzfEbHP2dno4e8DtFWupeiMMGqvBlnle54UX-QaMJTVr9Ef4nqGzRmynK6_08EUNhScYm1ZhyCNyUW3Eu313whvFIICWNwfQTPeXiGK2_9DdGdxnHehbRy8_0wEmpJriEu0',
+    image: '/assets/exp_backend_dev.png',
     imageAlt: 'Dokumentasi Back End Developer Sagara Technology',
     lightboxTitle: 'Back End Developer',
     lightboxSub: 'Sagara Technology • Sep 2023 - Des 2023',
@@ -95,11 +92,9 @@ export const CERTIFICATIONS: CertificationItem[] = [
     description:
       'Berhasil meraih sertifikasi Certified Web Developer (CWDev) dari Badan Nasional Sertifikasi Profesi (BNSP) melalui LSP Informatika. Memverifikasi kompetensi pengembangan web dan pemrograman perangkat lunak, meliputi desain UX, pemrograman terstruktur & OOP, SQL & akses basis data, algoritma pemrograman, debugging, code review, static code testing, migrasi perangkat lunak, monitoring aplikasi, hingga pemeliharaan perangkat lunak.',
     logoType: 'bnsp',
-    logoUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrA_-3PcL5NbRSLjCcGZ2Ql8agKTl5Jv6b_OauwfctxTIWqGNJRKVeCvd3snEJul5e8MCUJIPo2gPGWgtgZEROqNkP6X2ygTjEqgd--ALXb7n4zA8bxabkR7OLqAvhZSO44_LzEoLUGpMqau37W2cE0XIUVvwBbqEHrd8GUP2ZOZkm5Iy1xFeQgIGm2RE_MKC7bzarO8_-oBxPip0mb3LXr4-_OPXGjJLiCWZiow4SieDPEy',
+    logoUrl: '/assets/logo_bnsp.png',
     logoTitle: 'Badan Nasional Sertifikasi Profesi (BNSP)',
-    certImage:
-      'https://lh3.googleusercontent.com/aida/ALJJyrB7YPi-FeTmxas44LzjD1TVO8EjK1jItIVImTXhqNCmbHHr-oWl2HfngDt8DAJ5ATPoss1oRdmg4vUvokKmAfyq5r36BFuLW7NrwgEvsxp-MX59VuKB613n74zGwT4pXuYVIcqEFbmHCNPVbwSLEw0XV99ie799VIGN1cnJD_Nrz8uK03G4i0Se2lZPRt8ejc4sbf_sDI1HsOchlb2wHKwn4CTtjHp6atDDBvH_GvIbTNy2RbAFK6MB',
+    certImage: '/assets/cert_bnsp_cwdev.png',
     certImageAlt: 'Sertifikat BNSP Certified Web Developer (CWDev)',
     aspect: '3/4',
   },
@@ -111,8 +106,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     description:
       'Sertifikasi kompetensi lanjutan dalam pengolahan data dan pemodelan analitik untuk mendukung integrasi fitur berbasis data dan API cerdas pada aplikasi web.',
     logoType: 'dts',
-    logoUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBS7bj8phPsl02yS80Qb7wjdOOBwmfg2oC3Myikwm5vtEyBB06fHpcV-ZR0LIqPSq5vjKFxc9YqA-fxZL_sBu8d3Z9lGmFSYravmsCZbCBzxwy-FdGCuQQ6emxQ9SZFuOrjjG6wovHPKHnIh2-I0Jrchk6PayOwAnyTUaO3WJhG8TMj-C0Iuab_TOSNJIgEQesiDHS3FkTP2Vlz5IjhqXjVeY5aeQj1pSDk24ERND66sOw',
+    logoUrl: '/assets/logo_dts.png',
     logoTitle: 'Digital Talent Scholarship (DTS) - Kominfo',
   },
   {
@@ -123,8 +117,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     description:
       'Sertifikasi dasar pengolahan data, eksplorasi dataset, dan pemahaman alur kerja analitik data.',
     logoType: 'dts',
-    logoUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBS7bj8phPsl02yS80Qb7wjdOOBwmfg2oC3Myikwm5vtEyBB06fHpcV-ZR0LIqPSq5vjKFxc9YqA-fxZL_sBu8d3Z9lGmFSYravmsCZbCBzxwy-FdGCuQQ6emxQ9SZFuOrjjG6wovHPKHnIh2-I0Jrchk6PayOwAnyTUaO3WJhG8TMj-C0Iuab_TOSNJIgEQesiDHS3FkTP2Vlz5IjhqXjVeY5aeQj1pSDk24ERND66sOw',
+    logoUrl: '/assets/logo_dts.png',
     logoTitle: 'Digital Talent Scholarship (DTS) - Kominfo',
   },
   {
@@ -136,8 +129,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
       'Mencakup Network Protocols, Encryption Algorithms and Techniques, troubleshooting sistem, serta administrasi infrastruktur TI.',
     logoType: 'google',
     logoTitle: 'Google Career Certificates',
-    certImage:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBoS2EEXPu2k-M-Eqnlp0cME8h-bNyWudOAz9F1R_dmy9hOCxwQMGf4qJ-XMF6e9VvwkbdHI96UJyFHVoyac9ekloYld5_PVc6VKbA89EQelWKZgiUp2NYcef2ykAeUp14Xh9BQC-_BHZ9l56iXrIlR9rQBYwTECxjXaqUf4zm6FdybtdDYOkvOM-hZwl9E_cCGl5Ac2AvydJVISdAUfouFM7pxGHn0v5guXTxA28fI4Zt2on2kNSj5CXf1UvWn5_s',
+    certImage: '/assets/cert_it_support_google.png',
     certImageAlt: 'Sertifikat IT Support Google Coursera',
     aspect: '4/3',
   },
@@ -152,8 +144,7 @@ export interface TrainingItem {
   tag: string;
 }
 
-export const DICODING_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCzfm4QdXb6taLlVNJq-iZK5IZeZjZJyJaSuDiX7ChpBq3EY9TZV0suRUA6dX3-mgmPCnN7RP_DztuJeTAS8kSFDKxZw3rqAzqXsmMGooWcTrZm8HpeH6bsd-YCEIKgSZlsevo4KnRFOfaW7Oxr9zdjyk0uCmo_1k6rLPnqfzUk3na6PElSOBMmPsf34ft15NGuNt_w_qdOD4Dm203I2C_9bAQ0boQibvBWRblFzTvGGyCZgsNKkCMiow';
+export const DICODING_LOGO_URL = '/assets/logo_dicoding.png';
 
 export const TRAININGS: TrainingItem[] = [
   {
@@ -303,8 +294,7 @@ export const PROJECTS: ProjectItem[] = [
     cardDescription:
       'Progressive Web App (PWA) berbasis Laravel dan crowdsensing untuk mendeteksi serta memetakan kerusakan jalan (retak, tambalan, lubang) secara otomatis menggunakan model YOLOv8m (6.559 citra) dan REST API FastAPI di Hugging Face Spaces.',
     cardTags: ['Laravel', 'YOLOv8m', 'FastAPI', 'PWA'],
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrA2b4ewQBZC6Qn83HQfGmMvUHE__9ICgmdMSbCIJZVMmxWJQrzo6NBBpSm9MXVRw14dLSZyN4_3IJCVbX7x3kGDFxh5mTnWqJkXQKfnuOWm0Ax0NGM0CKYCmtWsT3IleEWIBZBYz_JWA2adAYCxqynOFY7lp1ghiqwEuNtDaQn52YHJ7WYvP6Bvn6tdw5a0w74Ua93NZoQE7YlzvFAg2idIKGFv5GiGrQmpA1QQ-3U8v5yV8cUi',
+    image: '/assets/proj_laporpak.jpg',
     role: 'Fullstack & AI Integration',
     access: 'Web App (PWA) • Online',
     descParagraphs: [
@@ -341,8 +331,7 @@ export const PROJECTS: ProjectItem[] = [
     cardDescription:
       'Dashboard interaktif untuk menganalisis karakteristik dan kandungan nutrisi minuman Starbucks (kalori, gula, kafein, distribusi kategori) lengkap dengan filter rentang protein, jenis susu, dan visualisasi kehadiran global.',
     cardTags: ['Power BI', 'Microsoft Excel', 'Data Viz'],
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBPxTSijqlEK5WNrse3IhZv-xNLTTWAZgR6Ic5s53dHDiYWztSCLTl775SMO-cavJXRTVUgUj52HO9eibNktK4UITa36G0710qHKckLZcyuWTWSsHodUMgcMOLBHQh_ivTkFqQrWzCoVF2qDNXD12OGGcZ4Fm9bzU51jmyk8BKPjj6SxKwuHn-xj8-W6WPf_U7vOXxzjSCyApgAHgeaWQPPKw2IKJngMj0U57ggHa00JXod5PFiER9D',
+    image: '/assets/proj_starbucks.jpg',
     role: 'BI & Dashboard Developer',
     access: 'Power BI • Interactive Report',
     descParagraphs: [
@@ -378,8 +367,7 @@ export const PROJECTS: ProjectItem[] = [
     cardDescription:
       'Aplikasi keuangan pribadi berbasis privacy-first & offline-first dengan penyimpanan SQLite lokal. Mendukung multi-wallet, pelacakan net worth & saham (P&L), budgeting, ekspor spreadsheet, serta pengujian Vitest & Playwright.',
     cardTags: ['React 19 & TS', 'Node / Express', 'SQLite'],
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrARUakjozMuGawYNIFyTl12O9KQTJ37Z0DcWNCnDMpV1gL5hpr2ftFv_grC4pncoMZts9ebkU9INUyECWiVn3DvDvMdTrccoSHo9JYKTLtHnjmo9ODTZr1OEK3-geSOEu_q2HWMODuzvJGo8hHQWkRw-biYZea2yFITBKZiEZQT8vVlZdTbbN6PpDjQaWe-bi-aLvW1nxI-THgoFbv0Nygga9PhuNVkTO0ljzIBIA3DKtAyB010V-l0_Q',
+    image: '/assets/proj_wealthdash.jpg',
     role: 'Fullstack Web Developer',
     access: 'Web App • Offline-First SQLite',
     descParagraphs: [
@@ -416,8 +404,7 @@ export const PROJECTS: ProjectItem[] = [
     cardDescription:
       'Platform inspirasi masakan rumahan Indonesia berbasis fullstack dengan fitur pencarian & filter kategori, detail bahan dan langkah memasak, simpan resep favorit, berbagi resep, autentikasi pengguna, serta dashboard admin menggunakan React 19, Laravel, dan MySQL.',
     cardTags: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Laravel', 'MySQL'],
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrA4yWjEx7B3H2jpzKYKoUy3oQmhMug0MviLuSSlQH4dXJggEsL-x1sWbFu0Tj4b83H6p75t5qXERmaU40BoxnXaNLjiF_t0NKPlvZNWyYbFOtb1VFsey__BreJCTaww-lNwiWVMGVH0fObuMg28UeHFsRXmG9X7s6qosgi8LTeIXiAZV-iDjXlbCuGXTbijG957G-WBrShK0n80GZ_vn0z10_Kiv3d-drfpF6-LsDxT6j2qVLGuu_MX',
+    image: '/assets/proj_resep_ibu.jpg',
     role: 'Fullstack Web Developer',
     access: 'Web App • React & Laravel',
     descParagraphs: [
