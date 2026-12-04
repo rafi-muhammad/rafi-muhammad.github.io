@@ -1,16 +1,23 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 interface SafeImageProps {
   src: string;
+  fallbackSrc?: string;
   alt: string;
   className?: string;
   fallback?: ReactNode;
 }
 
-export function SafeImage({ src, alt, className = '', fallback }: SafeImageProps) {
+export function SafeImage({ src, fallbackSrc, alt, className = '', fallback }: SafeImageProps) {
+  const [activeSrc, setActiveSrc] = useState(src);
   const [hasError, setHasError] = useState(false);
 
-  if (hasError || !src) {
+  useEffect(() => {
+    setActiveSrc(src);
+    setHasError(false);
+  }, [src, fallbackSrc]);
+
+  if (hasError || !activeSrc) {
     return (
       <div
         className={`flex items-center justify-center bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-800 dark:to-slate-900 text-slate-500 dark:text-slate-400 ${className}`}
@@ -28,11 +35,17 @@ export function SafeImage({ src, alt, className = '', fallback }: SafeImageProps
 
   return (
     <img
-      src={src}
+      src={activeSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       className={className}
-      onError={() => setHasError(true)}
+      onError={() => {
+        if (fallbackSrc && activeSrc !== fallbackSrc) {
+          setActiveSrc(fallbackSrc);
+        } else {
+          setHasError(true);
+        }
+      }}
     />
   );
 }

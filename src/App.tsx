@@ -89,6 +89,8 @@ export default function App() {
 
       <ProjectDetailModal
         project={selectedProject}
+        isLightboxOpen={Boolean(lightboxItem)}
+        onOpenLightbox={(payload) => setLightboxItem(payload)}
         onClose={() => setSelectedProject(null)}
       />
 

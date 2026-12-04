@@ -1,10 +1,57 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronRight, Coffee, ExternalLink, Route, Utensils, Wallet } from 'lucide-react';
 import { PROJECTS, type ProjectCategory, type ProjectItem } from '../data/portfolioData';
 import { GitHubIcon } from './Icons';
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
+}
+
+function CardThumbnail({
+  src,
+  fallbackSrc,
+  alt,
+}: {
+  src: string;
+  fallbackSrc?: string;
+  alt: string;
+}) {
+  const [activeSrc, setActiveSrc] = useState(src);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    setActiveSrc(src);
+    setIsLoaded(false);
+  }, [src, fallbackSrc]);
+
+  if (!activeSrc) return null;
+
+  return (
+    <>
+      <img
+        src={activeSrc}
+        alt={alt}
+        referrerPolicy="no-referrer"
+        onLoad={() => setIsLoaded(true)}
+        onError={() => {
+          if (fallbackSrc && activeSrc !== fallbackSrc) {
+            setActiveSrc(fallbackSrc);
+          } else {
+            setIsLoaded(false);
+          }
+        }}
+        className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-500 group-hover:scale-105 ${
+          isLoaded ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+      />
+      {isLoaded && (
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-slate-950/55 pointer-events-none"
+          aria-hidden="true"
+        />
+      )}
+    </>
+  );
 }
 
 const FILTERS: { id: ProjectCategory; label: string }[] = [
@@ -94,11 +141,16 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               className={`project-card cursor-pointer group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl ${project.hoverBorder} transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500`}
             >
               <div
-                className={`h-52 bg-gradient-to-br ${project.cardGradient} p-6 flex flex-col justify-between relative overflow-hidden`}
+                className={`h-52 sm:h-56 bg-gradient-to-br ${project.cardGradient} p-6 flex flex-col justify-between relative overflow-hidden`}
               >
                 <div className="absolute right-0 bottom-0 opacity-15 transform translate-x-4 translate-y-4 pointer-events-none">
                   {renderBannerIcon(project.iconKey)}
                 </div>
+                <CardThumbnail
+                  src={project.image}
+                  fallbackSrc={project.imageFallback}
+                  alt={`Thumbnail ${project.title}`}
+                />
                 <div className="flex justify-between items-center z-10 gap-2">
                   <span className="px-3 py-1 rounded-lg bg-white/20 backdrop-blur-md text-white text-xs font-bold">
                     {project.eyebrow}

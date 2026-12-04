@@ -1,19 +1,54 @@
-import { type MouseEvent, type RefObject, type TouchEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { AlertTriangle, CheckCircle2, ExternalLink, Lightbulb, X } from 'lucide-react';
+import { type MouseEvent, type RefObject, type TouchEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { AlertTriangle, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Lightbulb, X } from 'lucide-react';
 import { PROFILE, PROFILE_PHOTO_URL, type ProjectItem } from '../data/portfolioData';
 import type { LightboxPayload } from './ExperienceSection';
+import { type GalleryPhotoItem, InteractivePhotoGallery } from './InteractivePhotoGallery';
 import { SafeImage } from './SafeImage';
 
 interface ProjectDetailModalProps {
   project: ProjectItem | null;
+  isLightboxOpen?: boolean;
+  onOpenLightbox?: (payload: LightboxPayload) => void;
   onClose: () => void;
 }
 
-export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps) {
+export function ProjectDetailModal({
+  project,
+  isLightboxOpen = false,
+  onOpenLightbox,
+  onClose,
+}: ProjectDetailModalProps) {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const bodySectionRef = useRef<HTMLDivElement>(null);
+  const [showScrollHint, setShowScrollHint] = useState(false);
+
+  const updateScrollHint = useCallback(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const hasMoreBelow = el.scrollHeight - el.clientHeight > 32;
+    const isNearTop = el.scrollTop < 48;
+    setShowScrollHint(hasMoreBelow && isNearTop);
+  }, []);
+
+  useEffect(() => {
+    if (!project) return;
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
+    const rafId = requestAnimationFrame(updateScrollHint);
+    const timerId = setTimeout(updateScrollHint, 180);
+    window.addEventListener('resize', updateScrollHint);
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(timerId);
+      window.removeEventListener('resize', updateScrollHint);
+    };
+  }, [project, updateScrollHint]);
+
   useEffect(() => {
     if (!project) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && !isLightboxOpen) onClose();
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -22,9 +57,55 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
       document.body.style.overflow = prevOverflow;
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, isLightboxOpen, onClose]);
+
+  const galleryPhotos: GalleryPhotoItem[] = useMemo(() => {
+    if (!project) return [];
+    if (project.images && project.images.length > 0) {
+      return project.images.map((img, idx) => ({
+        src: img.src,
+        fallbackSrc: img.fallbackSrc,
+        alt: img.alt ?? `Preview proyek ${project.title} ${idx + 1}`,
+      }));
+    }
+    return [
+      {
+        src: project.image,
+        fallbackSrc: project.imageFallback,
+        alt: `Preview proyek ${project.title}`,
+      },
+    ];
+  }, [project]);
 
   if (!project) return null;
+
+  const handleZoomPhoto = (index: number) => {
+    if (!onOpenLightbox) return;
+    const target = galleryPhotos[index] ?? galleryPhotos[0];
+    if (!target) return;
+    onOpenLightbox({
+      src: target.src,
+      fallbackSrc: target.fallbackSrc,
+      title: project.title,
+      sub: project.subtitle,
+      images: galleryPhotos.length > 1 ? galleryPhotos : undefined,
+      initialIndex: index,
+    });
+  };
+
+  const handleScrollToDetails = () => {
+    const container = scrollContainerRef.current;
+    const bodyEl = bodySectionRef.current;
+    if (!container) return;
+    if (bodyEl) {
+      container.scrollTo({
+        top: Math.max(0, bodyEl.offsetTop - 16),
+        behavior: 'smooth',
+      });
+    } else {
+      container.scrollBy({ top: 320, behavior: 'smooth' });
+    }
+  };
 
   return (
     <div
@@ -41,43 +122,43 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
         id="project-modal-dialog"
         className="relative w-full max-w-4xl max-h-[92vh] rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col"
       >
-        {/* Scrollable Case-Study Content */}
-        <div className="overflow-y-auto flex-1">
-          {/* Hero Photo Showcase */}
-          <div className="relative h-60 sm:h-72 w-full bg-slate-900 overflow-hidden">
-            <SafeImage
-              src={project.image}
-              alt={`Preview proyek ${project.title}`}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-slate-950/20" />
+        {/* Scrollable Area + Floating Circular Scroll Indicator */}
+        <div className="relative flex-1 min-h-0 flex flex-col">
+          <div
+            ref={scrollContainerRef}
+            onScroll={updateScrollHint}
+            className="overflow-y-auto overflow-x-hidden flex-1 exp-scroll-panel"
+          >
+            {/* Dark Showcase Header + Interactive Photo Gallery */}
+            <div className="relative w-full overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 px-5 sm:px-8 pt-5 sm:pt-6 pb-8 sm:pb-7 border-b border-slate-800/80">
+              <div className="flex items-start justify-between gap-4 mb-5">
+                <div className="min-w-0">
+                  <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/15 text-blue-200 text-[11px] font-bold tracking-wide">
+                    {project.eyebrow}
+                  </span>
+                  <h3
+                    id="modal-title"
+                    className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-2.5"
+                  >
+                    {project.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-300 mt-1">{project.subtitle}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Tutup modal"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
 
-            {/* Top Bar Over Image */}
-            <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-3">
-              <span className="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold tracking-wide">
-                {project.eyebrow}
-              </span>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Tutup modal"
-                className="w-9 h-9 rounded-full bg-slate-950/50 hover:bg-slate-950/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <InteractivePhotoGallery photos={galleryPhotos} onZoomPhoto={handleZoomPhoto} />
             </div>
 
-            {/* Title Anchored at Bottom of Photo */}
-            <div className="absolute bottom-5 left-6 right-6 text-white">
-              <h3 id="modal-title" className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                {project.title}
-              </h3>
-              <p className="text-sm sm:text-base text-slate-200 mt-1">{project.subtitle}</p>
-            </div>
-          </div>
-
-          {/* Body Content */}
-          <div className="p-6 sm:p-8 space-y-7">
+            {/* Body Content */}
+            <div ref={bodySectionRef} className="p-6 sm:p-8 space-y-7">
             {/* 3-Column Metadata Strip */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">
@@ -182,6 +263,22 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
               </div>
             </div>
           </div>
+          </div>
+
+          {/* Floating Circular Scroll-Down Indicator */}
+          <button
+            type="button"
+            onClick={handleScrollToDetails}
+            aria-label="Gulir ke bawah untuk melihat detail proyek"
+            title="Gulir ke bawah untuk detail"
+            className={`absolute bottom-3.5 left-1/2 -translate-x-1/2 z-30 w-10 h-10 rounded-full bg-blue-600/95 hover:bg-blue-500 text-white border border-white/30 shadow-lg shadow-slate-950/40 backdrop-blur-md flex items-center justify-center transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
+              showScrollHint
+                ? 'opacity-100 translate-y-0 cursor-pointer motion-safe:animate-bounce'
+                : 'opacity-0 translate-y-3 pointer-events-none'
+            }`}
+          >
+            <ChevronDown className="w-5 h-5" />
+          </button>
         </div>
 
         {/* Sticky Modal Footer */}
@@ -214,10 +311,29 @@ interface LightboxModalProps {
 }
 
 export function LightboxModal({ item, onClose }: LightboxModalProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const imageList = useMemo(() => {
+    if (!item) return [];
+    if (item.images && item.images.length > 0) return item.images;
+    return [{ src: item.src, fallbackSrc: item.fallbackSrc, alt: item.title }];
+  }, [item]);
+
+  useEffect(() => {
+    setActiveIndex(item?.initialIndex ?? 0);
+  }, [item]);
+
   useEffect(() => {
     if (!item) return;
+    const total = imageList.length;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (total > 1 && e.key === 'ArrowRight') {
+        setActiveIndex((prev) => (prev + 1) % total);
+      } else if (total > 1 && e.key === 'ArrowLeft') {
+        setActiveIndex((prev) => (prev - 1 + total) % total);
+      }
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -226,9 +342,12 @@ export function LightboxModal({ item, onClose }: LightboxModalProps) {
       document.body.style.overflow = prevOverflow;
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [item, onClose]);
+  }, [item, imageList.length, onClose]);
 
   if (!item) return null;
+
+  const currentImage = imageList[activeIndex] ?? imageList[0];
+  const hasMultiple = imageList.length > 1;
 
   return (
     <div
@@ -243,7 +362,7 @@ export function LightboxModal({ item, onClose }: LightboxModalProps) {
     >
       <div
         id="cert-lightbox-dialog"
-        className="relative w-full max-w-3xl max-h-[92vh] rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col"
+        className="relative w-full max-w-5xl max-h-[92vh] rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col"
       >
         <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-100 dark:border-slate-800 shrink-0">
           <div className="min-w-0">
@@ -253,23 +372,53 @@ export function LightboxModal({ item, onClose }: LightboxModalProps) {
             >
               {item.title}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 truncate">{item.sub}</p>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 truncate">
+              {currentImage?.alt && hasMultiple ? currentImage.alt : item.sub}
+            </p>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup pratinjau sertifikat"
-            className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            {hasMultiple && (
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums mr-1">
+                {activeIndex + 1} / {imageList.length}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Tutup pratinjau foto"
+              className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
-        <div className="p-4 sm:p-6 bg-slate-50 dark:bg-slate-950/60 flex items-center justify-center overflow-auto flex-1">
+        <div className="relative p-4 sm:p-6 bg-slate-50 dark:bg-slate-950/70 flex items-center justify-center overflow-auto flex-1">
+          {hasMultiple && (
+            <button
+              type="button"
+              onClick={() => setActiveIndex((prev) => (prev - 1 + imageList.length) % imageList.length)}
+              aria-label="Foto sebelumnya"
+              className="absolute left-3 sm:left-5 z-10 w-10 h-10 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white border border-white/15 shadow-lg flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+          )}
           <SafeImage
-            src={item.src}
-            alt={item.title}
-            className="max-w-full max-h-[75vh] w-auto h-auto object-contain rounded-xl shadow-lg border border-slate-200/80 dark:border-slate-800"
+            src={currentImage.src}
+            fallbackSrc={currentImage.fallbackSrc}
+            alt={currentImage.alt ?? item.title}
+            className="max-w-full max-h-[76vh] w-auto h-auto object-contain rounded-xl shadow-lg border border-slate-200/80 dark:border-slate-800"
           />
+          {hasMultiple && (
+            <button
+              type="button"
+              onClick={() => setActiveIndex((prev) => (prev + 1) % imageList.length)}
+              aria-label="Foto berikutnya"
+              className="absolute right-3 sm:right-5 z-10 w-10 h-10 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white border border-white/15 shadow-lg flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          )}
         </div>
       </div>
     </div>
