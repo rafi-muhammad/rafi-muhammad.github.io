@@ -206,19 +206,20 @@
         margin: 0 auto;
         padding: 1.25rem 1.5rem;
         gap: 1.5rem;
+        align-items: center;
       }
 
-      /* 70% Wheel Area */
+      /* Keep the wheel centered in the broad left stage. */
       .wheel-section {
         flex: 7;
         min-width: 0;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: flex-start;
+        justify-content: center;
       }
 
-      /* 30% Right Panel */
+      /* Settings and results remain alongside the wheel on wide screens. */
       .panel-section {
         flex: 3;
         min-width: 340px;
@@ -228,10 +229,14 @@
         gap: 1rem;
       }
 
-      @media (max-width: 1024px) {
+      @media (max-width: 900px) {
         .app-layout {
           flex-direction: column;
+          align-items: stretch;
           padding: 1rem;
+        }
+        .wheel-section {
+          justify-content: flex-start;
         }
         .panel-section {
           max-width: 100%;
@@ -260,7 +265,7 @@
       }
 
       .wheels-row.two-wheels {
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
       }
 
       .wheel-container-card {
@@ -275,7 +280,7 @@
         box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
         backdrop-filter: blur(8px);
         width: 100%;
-        max-width: 520px;
+        max-width: 580px;
       }
       .wheels-row.two-wheels .wheel-container-card {
         max-width: 440px;
@@ -376,12 +381,21 @@
         justify-content: center;
         user-select: none;
         touch-action: none;
+        width: min(480px, 100%) !important;
+        height: auto !important;
+        aspect-ratio: 1;
       }
 
       .wheel-canvas {
         display: block;
+        width: 100% !important;
+        height: 100% !important;
         border-radius: 50%;
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+
+      .wheels-row.two-wheels .canvas-wrapper {
+        width: min(300px, 100%) !important;
       }
 
       /* Fixed Green Pointer at 3 o'clock pointing inwards */
@@ -403,8 +417,8 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        width: 76px;
-        height: 76px;
+        width: clamp(56px, 16%, 76px);
+        height: clamp(56px, 16%, 76px);
         border-radius: 50%;
         background: radial-gradient(circle, #ffffff 40%, #e2e8f0 100%);
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.8), 0 0 0 3px rgba(30, 41, 59, 0.5);
@@ -1089,6 +1103,58 @@
         margin-bottom: 1.5rem;
       }
       @media (max-width: 540px) {
+        .navbar {
+          min-height: 58px;
+          height: auto;
+          padding: 0.5rem 0.75rem;
+          gap: 0.5rem;
+        }
+        .nav-left {
+          min-width: 0;
+        }
+        .brand-title {
+          font-size: 1.05rem;
+        }
+        .nav-right {
+          gap: 0.4rem;
+        }
+        .language-select {
+          min-width: 0;
+          width: 112px;
+          padding: 0 0.35rem;
+          font-size: 0.78rem;
+        }
+        .nav-icon-btn {
+          padding: 0.45rem;
+        }
+        #sound-status-text {
+          display: none;
+        }
+        .app-layout {
+          padding: 0.75rem;
+          gap: 1rem;
+        }
+        .wheel-container-card {
+          padding: 0.9rem;
+          border-radius: 16px;
+        }
+        .wheel-quick-actions {
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+        .btn-primary {
+          font-size: 0.95rem;
+          padding: 0.7rem 1rem;
+        }
+        .side-card {
+          padding: 1rem;
+        }
+        #wheel-tab-selector {
+          flex-wrap: wrap;
+        }
+        #delete-wheel-tab-btn {
+          margin-left: 0 !important;
+        }
         .multi-winner-grid {
           grid-template-columns: 1fr;
         }
@@ -4253,7 +4319,7 @@ Hanna</textarea>
 
           appState.wheels.forEach((w, idx) => {
             if (idx > 0) text += '\n\n';
-            text += `Hasil Undian — ${w.name}\n`;
+            text += `Hasil Undian - ${w.name}\n`;
             const isRandom = w.drawMode === 'random';
             text += `Mode Undian: ${isRandom ? 'Undian Acak (Hadiah)' : 'Undian Juara (Peringkat)'}\n\n`;
 
@@ -4371,7 +4437,7 @@ Hanna</textarea>
 
           // Header text
           if (isRandom) {
-            fullscreenTitleText.textContent = `Panggung Pemenang — ${wheel.name}`;
+            fullscreenTitleText.textContent = `Panggung Pemenang - ${wheel.name}`;
             fullscreenSubtitleText.textContent = 'Selamat kepada seluruh pemenang undian acak beruntung!';
           } else {
             fullscreenTitleText.textContent = `${t('championWinnersTitle')} ${wheel.name}`;
